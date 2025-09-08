@@ -1,0 +1,13 @@
+version: "2"
+services:
+  ldap:
+    image: osixia/openldap:latest
+    container_name: ldap
+    environment:
+      - LDAP_ORGANISATION=jovisco
+      - LDAP_DOMAIN=jovisco.com
+      - "LDAP_BASE_DN=dc=jovisco,dc=com"
+      - LDAP_ADMIN_PASSWORD=password
+    ports:
+      - 389:389
+      - 636:636
